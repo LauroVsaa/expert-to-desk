@@ -139,17 +139,24 @@ ButtonStyle expertPrimaryButton(BuildContext context) =>
       backgroundColor: ExpertColors.accent(context),
       foregroundColor: ExpertColors.onAccent(context),
       minimumSize: const Size(0, 42),
-      textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+      textStyle: Theme.of(context)
+          .textTheme
+          .bodyMedium
+          ?.copyWith(fontSize: 15, fontWeight: FontWeight.w700),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     );
 
 ButtonStyle expertButton(BuildContext context, {double height = 30}) =>
     OutlinedButton.styleFrom(
+      backgroundColor: ExpertColors.panel(context),
       foregroundColor: ExpertColors.accent(context),
       side: BorderSide(color: ExpertColors.line(context)),
       minimumSize: Size(0, height),
       padding: const EdgeInsets.symmetric(horizontal: 10),
-      textStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+      textStyle: Theme.of(context)
+          .textTheme
+          .bodyMedium
+          ?.copyWith(fontSize: 13, fontWeight: FontWeight.w600),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
     );
 
@@ -311,6 +318,7 @@ class ExpertSwitch extends StatelessWidget {
       child: FittedBox(
         child: Switch(
           value: value,
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           activeColor: Colors.white,
           activeTrackColor: ExpertColors.accent(context),
           onChanged: onChanged,

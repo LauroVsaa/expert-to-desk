@@ -654,7 +654,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               elevation: 0,
               backgroundColor: Colors.white,
               foregroundColor: ExpertColors.navy,
-              textStyle: const TextStyle(fontWeight: FontWeight.w700),
+              textStyle: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w700),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8)),
             ),
