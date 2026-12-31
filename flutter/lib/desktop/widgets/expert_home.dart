@@ -54,6 +54,23 @@ Future<void> expertUnlock(VoidCallback onUnlock) async {
 /// WhatsApp of the shop, with country and area code, digits only.
 const expertSupportWhatsApp = '553732265076';
 
+/// Terms of use, kept on the shop's site so the text can change without a new version.
+const expertTermsUrl = 'https://www.expertnovaserrana.com/termos.html';
+
+Widget expertTermsLink(BuildContext context) => MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: () => launchUrl(Uri.parse(expertTermsUrl)),
+        child: Text(
+          'Termos de uso',
+          style: TextStyle(
+              fontSize: 11,
+              color: ExpertColors.muted(context),
+              decoration: TextDecoration.underline),
+        ),
+      ),
+    );
+
 Future<void> openExpertSupport() async {
   final id = gFFI.serverModel.serverId.text;
   final text =

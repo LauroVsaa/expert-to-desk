@@ -340,6 +340,7 @@ class _ConnectionPageState extends State<ConnectionPage>
             const Spacer()
           else
             const Expanded(child: OnlineStatusWidget()),
+          expertTermsLink(context).marginOnly(right: 16),
           loadPowered(context).marginOnly(right: 16, bottom: 6),
         ]),
       ],
