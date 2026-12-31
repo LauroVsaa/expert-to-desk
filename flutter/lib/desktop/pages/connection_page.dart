@@ -322,7 +322,7 @@ class _ConnectionPageState extends State<ConnectionPage>
       children: [
         widget.header,
         widget.banner,
-        Row(children: cards).marginFromLTRB(16, 14, 16, 0),
+        Row(children: cards).marginOnly(left: 16, top: 14, right: 16),
         Expanded(
             child: Container(
           margin: const EdgeInsets.fromLTRB(16, 14, 16, 12),
