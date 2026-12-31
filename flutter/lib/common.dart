@@ -3817,7 +3817,7 @@ Widget loadPowered(BuildContext context) {
       child: Opacity(
           opacity: 0.5,
           child: Text(
-            translate("powered_by_me"),
+            "Desenvolvido por eXpert Sistemas, baseado no RustDesk",
             overflow: TextOverflow.clip,
             style: Theme.of(context)
                 .textTheme
