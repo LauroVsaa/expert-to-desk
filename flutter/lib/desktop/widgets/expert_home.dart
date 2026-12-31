@@ -10,6 +10,7 @@ import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/models/server_model.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Colors of eXpert Info, so both programs look like one family.
 class ExpertColors {
@@ -50,6 +51,19 @@ Future<void> expertUnlock(VoidCallback onUnlock) async {
   }
 }
 
+/// WhatsApp of the shop, with country and area code, digits only.
+const expertSupportWhatsApp = '553732265076';
+
+Future<void> openExpertSupport() async {
+  final id = gFFI.serverModel.serverId.text;
+  final text =
+      'Olá! Preciso de suporte. Meu ID no eXpert to Desk é: $id';
+  final url = Uri.https('wa.me', '/$expertSupportWhatsApp', {'text': text});
+  if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+    showToast(translate('Failed'));
+  }
+}
+
 class ExpertHeader extends StatelessWidget {
   const ExpertHeader({Key? key}) : super(key: key);
 
@@ -83,6 +97,20 @@ class ExpertHeader extends StatelessWidget {
               ],
             ),
           ),
+          if (expertSupportWhatsApp.isNotEmpty)
+            ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                elevation: 0,
+                backgroundColor: const Color(0xFF1B7A3D),
+                foregroundColor: Colors.white,
+                minimumSize: const Size(0, 36),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
+              ),
+              onPressed: openExpertSupport,
+              icon: const Icon(Icons.support_agent, size: 18),
+              label: const Text('Pedir suporte'),
+            ).marginOnly(right: 8),
           TextButton.icon(
             style: TextButton.styleFrom(
               foregroundColor: Colors.white,
