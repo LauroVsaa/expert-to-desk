@@ -52,7 +52,7 @@ Future<void> expertUnlock(VoidCallback onUnlock) async {
 }
 
 /// WhatsApp of the shop, with country and area code, digits only.
-const expertSupportWhatsApp = '';
+const expertSupportWhatsApp = '553732265076';
 
 Future<void> openExpertSupport() async {
   final id = gFFI.serverModel.serverId.text;
