@@ -4,16 +4,14 @@ use hbb_common::config;
 const APP_NAME: &str = "eXpertToDesk";
 const DISPLAY_NAME: &str = "eXpert to Desk";
 const SERVER: &str = "vps77380.publiccloud.com.br";
-/// Public key printed by the server installer. Empty: only the key in the exe name works.
-const SERVER_KEY: &str = "";
+/// Public key printed by the server installer.
+const SERVER_KEY: &str = "XB0+0dULpNDJ1RmRefOLTGXpghhJrJ671XoczwRTOas=";
 
 pub fn apply() {
     *config::APP_NAME.write().unwrap() = APP_NAME.to_owned();
     let mut settings = config::DEFAULT_SETTINGS.write().unwrap();
     settings.insert("custom-rendezvous-server".to_owned(), SERVER.to_owned());
-    if !SERVER_KEY.is_empty() {
-        settings.insert("key".to_owned(), SERVER_KEY.to_owned());
-    }
+    settings.insert("key".to_owned(), SERVER_KEY.to_owned());
 }
 
 pub fn display_name() -> String {
