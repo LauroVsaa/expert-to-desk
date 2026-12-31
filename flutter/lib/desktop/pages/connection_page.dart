@@ -191,9 +191,9 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
 class ConnectionPage extends StatefulWidget {
   const ConnectionPage(
       {Key? key,
-      required this.header,
-      required this.deviceCard,
-      required this.banner})
+      this.header = const SizedBox(),
+      this.deviceCard = const SizedBox(),
+      this.banner = const SizedBox()})
       : super(key: key);
 
   final Widget header;

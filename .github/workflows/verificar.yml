@@ -34,3 +34,11 @@ jobs:
           flutter analyze --no-fatal-infos --no-fatal-warnings > analise.txt || true
           grep -E "error •|expert_home|connection_page|desktop_home_page" analise.txt || true
           ! grep -q "error •" analise.txt
+      - name: Desenhar a tela
+        if: always()
+        working-directory: flutter
+        run: |
+          export FLUTTER_ROOT="$(dirname "$(dirname "$(which flutter)")")"
+          flutter test --update-goldens test/expert_preview_test.dart || true
+          for f in test/preview/*.png; do echo "PNG-INICIO $f"; base64 -w 1000 "$f"; echo "PNG-FIM"; done
+          flutter test test/remote_id_autocomplete_test.dart
