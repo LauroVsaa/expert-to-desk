@@ -12,6 +12,10 @@ pub fn apply() {
     let mut settings = config::DEFAULT_SETTINGS.write().unwrap();
     settings.insert("custom-rendezvous-server".to_owned(), SERVER.to_owned());
     settings.insert("key".to_owned(), SERVER_KEY.to_owned());
+    // Both need the API server of RustDesk Server Pro, which this server does not have.
+    let mut hard = config::HARD_SETTINGS.write().unwrap();
+    hard.insert("disable-account".to_owned(), "Y".to_owned());
+    hard.insert("disable-ab".to_owned(), "Y".to_owned());
 }
 
 pub fn display_name() -> String {
