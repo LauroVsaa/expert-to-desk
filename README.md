@@ -1,3 +1,11 @@
+# eXpert to Desk
+
+Programa de acesso remoto da eXpert Info Sistemas, para Windows.
+
+É uma versão modificada do [RustDesk](https://github.com/rustdesk/rustdesk), distribuída sob a mesma licença, AGPL-3.0 (veja [LICENCE](LICENCE)). As mudanças são o nome, o logo e o servidor usado por padrão. O texto original do RustDesk continua abaixo.
+
+---
+
 <p align="center">
   <img src="res/logo-header.svg" alt="RustDesk - Your remote desktop"><br>
   <a href="#raw-steps-to-build">Build</a> •

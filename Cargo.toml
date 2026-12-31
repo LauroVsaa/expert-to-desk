@@ -279,9 +279,9 @@ fsevent = { git = "https://github.com/rustdesk-org/fsevent-rust", rev = "c491027
 
 [package.metadata.winres]
 LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
-ProductName = "RustDesk"
-FileDescription = "RustDesk Remote Desktop"
-OriginalFilename = "rustdesk.exe"
+ProductName = "eXpert to Desk"
+FileDescription = "eXpert to Desk"
+OriginalFilename = "eXpertToDesk.exe"
 
 [target.'cfg(target_os="windows")'.build-dependencies]
 winres = "0.1"
