@@ -5,7 +5,6 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_hbb/common/widgets/connection_page_title.dart';
 import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/desktop/widgets/popup_menu.dart';
 import 'package:flutter_hbb/models/state_model.dart';
@@ -15,6 +14,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:flutter_hbb/models/peer_model.dart';
 
 import '../../common.dart';
+import '../widgets/expert_home.dart';
 import '../../common/formatter/id_formatter.dart';
 import '../../common/widgets/peer_tab_page.dart';
 import '../../common/widgets/autocomplete.dart';
@@ -189,7 +189,16 @@ class _OnlineStatusWidgetState extends State<OnlineStatusWidget> {
 
 /// Connection page for connecting to a remote peer.
 class ConnectionPage extends StatefulWidget {
-  const ConnectionPage({Key? key}) : super(key: key);
+  const ConnectionPage(
+      {Key? key,
+      this.header = const SizedBox(),
+      this.deviceCard = const SizedBox(),
+      this.banner = const SizedBox()})
+      : super(key: key);
+
+  final Widget header;
+  final Widget deviceCard;
+  final Widget banner;
 
   @override
   State<ConnectionPage> createState() => _ConnectionPageState();
@@ -304,23 +313,35 @@ class _ConnectionPageState extends State<ConnectionPage>
   @override
   Widget build(BuildContext context) {
     final isOutgoingOnly = bind.isOutgoingOnly();
+    final cards = [
+      if (!isOutgoingOnly) Expanded(child: widget.deviceCard),
+      if (!isOutgoingOnly) const SizedBox(width: 14),
+      Expanded(child: _buildRemoteIDTextField(context)),
+    ];
     return Column(
       children: [
+        widget.header,
+        widget.banner,
+        Row(children: cards).marginOnly(left: 16, top: 14, right: 16),
         Expanded(
-            child: Column(
-          children: [
-            Row(
-              children: [
-                Flexible(child: _buildRemoteIDTextField(context)),
-              ],
-            ).marginOnly(top: 22),
-            SizedBox(height: 12),
-            Divider().paddingOnly(right: 12),
-            Expanded(child: PeerTabPage()),
-          ],
-        ).paddingOnly(left: 12.0)),
-        if (!isOutgoingOnly) const Divider(height: 1),
-        if (!isOutgoingOnly) OnlineStatusWidget()
+            child: Container(
+          margin: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+          padding: const EdgeInsets.fromLTRB(12, 10, 0, 0),
+          decoration: BoxDecoration(
+            color: ExpertColors.panel(context),
+            border: Border.all(color: ExpertColors.line(context)),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: PeerTabPage(),
+        )),
+        Divider(height: 1, color: ExpertColors.line(context)),
+        Row(children: [
+          if (isOutgoingOnly)
+            const Spacer()
+          else
+            const Expanded(child: OnlineStatusWidget()),
+          loadPowered(context).marginOnly(right: 16, bottom: 6),
+        ]),
       ],
     );
   }
@@ -378,16 +399,12 @@ class _ConnectionPageState extends State<ConnectionPage>
   /// UI for the remote ID TextField.
   /// Search for a peer.
   Widget _buildRemoteIDTextField(BuildContext context) {
-    var w = Container(
-      width: 320 + 20 * 2,
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 22),
-      decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(13)),
-          border: Border.all(color: Theme.of(context).colorScheme.background)),
+    return ExpertCard(
+      title: 'Acessar outro computador',
       child: Ink(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            getConnectionPageTitle(context, false).marginOnly(bottom: 15),
             Row(
               children: [
                 Expanded(
@@ -552,10 +569,10 @@ class _ConnectionPageState extends State<ConnectionPage>
             ),
             Padding(
               padding: const EdgeInsets.only(top: 13.0),
-              child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-                SizedBox(
-                  height: 28.0,
+              child: Row(children: [
+                Expanded(
                   child: ElevatedButton(
+                    style: expertPrimaryButton(context),
                     onPressed: () {
                       onConnect();
                     },
@@ -563,11 +580,20 @@ class _ConnectionPageState extends State<ConnectionPage>
                   ),
                 ),
                 const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    style: expertButton(context, height: 42),
+                    onPressed: () => onConnect(isFileTransfer: true),
+                    child: Text(translate("Transfer file"),
+                        overflow: TextOverflow.ellipsis),
+                  ),
+                ),
+                const SizedBox(width: 8),
                 Container(
-                  height: 28.0,
-                  width: 28.0,
+                  height: 42.0,
+                  width: 36.0,
                   decoration: BoxDecoration(
-                    border: Border.all(color: Theme.of(context).dividerColor),
+                    border: Border.all(color: ExpertColors.line(context)),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Center(
@@ -662,7 +688,5 @@ class _ConnectionPageState extends State<ConnectionPage>
         ),
       ),
     );
-    return Container(
-        constraints: const BoxConstraints(maxWidth: 600), child: w);
   }
 }

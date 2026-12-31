@@ -13,6 +13,8 @@ class _OutgoingClient extends Fake implements RustdeskImpl {
   @override
   bool isOutgoingOnly({dynamic hint}) => true;
   @override
+  String mainGetBuildinOption({required String key, dynamic hint}) => '';
+  @override
   bool isDisableAb({dynamic hint}) => true;
   @override
   bool isDisableGroupPanel({dynamic hint}) => true;
