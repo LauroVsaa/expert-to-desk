@@ -203,11 +203,22 @@ jobs:
         run: |
           mv ./rustdesk/rustdesk.exe ./rustdesk/eXpertToDesk.exe
           sed -i '/dpiAware/d' res/manifest.xml
+          # Only the single exe asks for elevation: seeing and controlling elevated windows needs it.
+          # highestAvailable, not requireAdministrator: users without an admin password can still open it.
+          python3 - <<'PY'
+          p = 'res/manifest.xml'
+          s = open(p, encoding='utf-8').read()
+          tag = '  <dependency>'
+          assert s.count(tag) == 1
+          trust = '<trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="highestAvailable" uiAccess="false"/></requestedPrivileges></security></trustInfo>'
+          open(p, 'w', encoding='utf-8').write(s.replace(tag, '  ' + trust + '\n' + tag))
+          PY
           pushd ./libs/portable
           pip3 install --only-binary=:all: --require-hashes -r ../../.github/requirements/portable-pack.txt
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/eXpertToDesk.exe
           popd
           mkdir -p ./saida
+          grep -aq 'level="highestAvailable"' ./target/release/rustdesk-portable-packer.exe
           mv ./target/release/rustdesk-portable-packer.exe ./saida/eXpert-to-Desk.exe
           (cd saida && sha256sum eXpert-to-Desk.exe | tee eXpert-to-Desk.exe.sha256)
 
