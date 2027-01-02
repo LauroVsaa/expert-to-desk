@@ -40,8 +40,6 @@ jobs:
   windows:
     needs: [topmost, bridge]
     runs-on: windows-2022
-    permissions:
-      contents: write
     steps:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -53,6 +51,9 @@ jobs:
         shell: bash
         run: |
           grep -qF "pub const VERSION: &str = \"$EXPERT_VERSION\";" src/expert.rs
+          if [ "$GITHUB_REF" = refs/heads/master ]; then
+            grep -q '^    public_key: \[$' src/update_metadata.rs || { echo "::error::no signing key in the program"; exit 1; }
+          fi
 
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -249,6 +250,35 @@ jobs:
           name: eXpert-to-Desk
           path: ./saida
 
+  # Apart from the build, so that no build tool or dependency ever runs beside the signing key.
+  sign:
+    needs: windows
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Get the program
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: eXpert-to-Desk
+          path: ./saida
+
+      - name: Sign
+        env:
+          EXPERT_SIGNING_KEY: ${{ secrets.EXPERT_SIGNING_KEY }}
+        run: bash .github/scripts/expert-sign-update.sh "$EXPERT_VERSION" ./saida
+
+      - name: Keep the signed result
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: eXpert-to-Desk-assinado
+          path: ./saida
+
       - name: Publish release
         if: github.ref == 'refs/heads/master'
         uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
@@ -261,3 +291,6 @@ jobs:
           files: |
             ./saida/eXpert-to-Desk.exe
             ./saida/eXpert-to-Desk.exe.sha256
+            ./saida/rustdesk-update.json
+            ./saida/rustdesk-update.json.sig
+            ./saida/versao.json
