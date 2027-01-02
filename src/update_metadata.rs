@@ -27,8 +27,15 @@ const METADATA_SCHEMA_VERSION: u32 = 1;
 const SIGNATURE_SCHEMA_VERSION: u32 = 1;
 const SIGNATURE_ALGORITHM: &str = "ed25519";
 
-// Empty until the eXpert signing key exists: every update is refused meanwhile.
-const TRUSTED_UPDATE_KEYS: &[TrustedUpdateKey] = &[];
+// The private half is the EXPERT_SIGNING_KEY secret of the GitHub repository.
+const TRUSTED_UPDATE_KEYS: &[TrustedUpdateKey] = &[TrustedUpdateKey {
+    key_id: "expert-2027",
+    algorithm: SIGNATURE_ALGORITHM,
+    public_key: [
+        251, 182, 186, 139, 162, 45, 250, 31, 127, 210, 35, 40, 104, 220, 175, 240,
+        158, 216, 88, 137, 17, 181, 122, 196, 113, 183, 173, 240, 63, 178, 15, 107,
+    ],
+}];
 
 #[derive(Deserialize)]
 struct UpdateMetadata {
