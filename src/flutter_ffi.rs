@@ -1347,7 +1347,7 @@ pub fn main_get_license() -> String {
 }
 
 pub fn main_get_version() -> String {
-    get_version()
+    format!("{} (RustDesk {})", crate::expert::VERSION, get_version())
 }
 
 pub fn main_get_fav() -> Vec<String> {

@@ -12,6 +12,8 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+const expertSiteUrl = 'https://vps77380.publiccloud.com.br/expert/';
+
 /// Colors of eXpert Info, so both programs look like one family.
 class ExpertColors {
   static const navy = Color(0xFF132F4D);

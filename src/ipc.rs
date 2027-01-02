@@ -535,6 +535,8 @@ pub enum Data {
         not(any(target_os = "android", target_os = "ios"))
     ))]
     ControllingSessionCount(usize),
+    #[cfg(all(target_os = "windows", feature = "flutter"))]
+    CheckUpdate,
     #[cfg(target_os = "linux")]
     TerminalSessionCount(usize),
     #[cfg(target_os = "windows")]
@@ -1291,6 +1293,14 @@ async fn handle(data: Data, stream: &mut Connection) {
         ))]
         Data::ControllingSessionCount(count) => {
             crate::updater::update_controlling_session_count(count);
+        }
+        #[cfg(all(target_os = "windows", feature = "flutter"))]
+        Data::CheckUpdate => {
+            if crate::platform::is_installed()
+                && Config::get_bool_option(keys::OPTION_ALLOW_AUTO_UPDATE)
+            {
+                allow_err!(crate::updater::manually_check_update());
+            }
         }
         #[cfg(target_os = "linux")]
         Data::TerminalSessionCount(_) => {
@@ -2486,6 +2496,12 @@ pub async fn clear_wayland_screencast_restore_token(key: String) -> ResultType<b
 #[tokio::main(flavor = "current_thread")]
 pub async fn update_controlling_session_count(count: usize) -> ResultType<()> {
     set_data_async(&Data::ControllingSessionCount(count)).await
+}
+
+#[cfg(all(target_os = "windows", feature = "flutter"))]
+#[tokio::main(flavor = "current_thread")]
+pub async fn check_update() -> ResultType<()> {
+    set_data_async(&Data::CheckUpdate).await
 }
 
 #[cfg(target_os = "linux")]
