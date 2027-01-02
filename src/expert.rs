@@ -10,7 +10,7 @@ const SERVER_KEY: &str = "XB0+0dULpNDJ1RmRefOLTGXpghhJrJ671XoczwRTOas=";
 
 /// Version of eXpert to Desk itself; crate::VERSION is the RustDesk base, which peers rely on.
 /// The Windows workflow refuses to build when its EXPERT_VERSION differs.
-pub const VERSION: &str = "1.4.1";
+pub const VERSION: &str = "1.4.2";
 /// Holds versao.json and one folder per release, such as v1.4.0/.
 pub(crate) const DOWNLOAD_URL: &str = "https://vps77380.publiccloud.com.br/expert/download/";
 

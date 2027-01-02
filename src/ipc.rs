@@ -1296,7 +1296,10 @@ async fn handle(data: Data, stream: &mut Connection) {
         }
         #[cfg(all(target_os = "windows", feature = "flutter"))]
         Data::CheckUpdate => {
-            if crate::platform::is_installed()
+            // While the service is stopped, the window itself answers here. It cannot install, and trying
+            // would delete the file that the user's own click on Update is downloading.
+            if crate::platform::is_root()
+                && crate::platform::is_installed()
                 && Config::get_bool_option(keys::OPTION_ALLOW_AUTO_UPDATE)
             {
                 allow_err!(crate::updater::manually_check_update());
